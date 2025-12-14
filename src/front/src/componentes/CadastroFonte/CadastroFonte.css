@@ -1,0 +1,209 @@
+/* Container - Base #1E486D da Home */
+.cadastro-container {
+    background-color: var(--azul-medio);
+    align-items: center;
+    color: var(--branco);
+    display: flex;
+    flex-direction: column;
+}
+
+.mapa-simulado {
+    width: 100%;
+    height: 200px;
+    background: var(--azul-claro);
+    border-bottom: 3px solid var(--preto);
+}
+
+/* Card Principal - Levemente mais claro para contraste */
+.card-principal {
+    background-color: var(--azul-escuro);
+    width: 90%;
+    border-radius: 20px 20px 20px 20px;
+    padding: 20px;
+    margin-top: -30px;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3);
+    padding-bottom: 40px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.icone-coracao {
+    font-size: 24px;
+    margin-right: 10px;
+}
+
+.titulo-fonte {
+    font-size: 18px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Conteúdo */
+.conteudo-principal {
+    display: flex;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.cadastro-campos {
+    align-items: flex-start;
+}
+
+/* Upload */
+.area-imagem-upload {
+    width: 90px;
+    height: 90px;
+    border-radius: 10px;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(0,0,0,0.2);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.imagem-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Inputs padronizados */
+.informacoes-cadastro {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group {
+    width: 100%;
+}
+
+.input-padrao {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--azul-claro);
+    border-radius: 8px;
+    background-color: rgba(0,0,0,0.2);
+    color: var(--branco);
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.input-nome {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.input-padrao::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.nota-mapa {
+    font-size: 11px;
+    color: var(--azul-claro);
+    margin-top: 2px;
+}
+
+/* Separador */
+.separador {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+}
+
+/* Avaliações */
+.avaliacao-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.avaliacao-titulo {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.gota {
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.gota:hover { transform: scale(1.2); }
+.gota.cheia { color: var(--azul-claro); }
+.gota.vazia { color: rgba(255, 255, 255, 0.2); }
+
+/* Comentário */
+.campo-comentario {
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.campo-comentario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Botões Padronizados */
+.area-botao-cadastro {
+    margin-top: auto;
+}
+
+.btn-padrao {
+    font-size: 16px;
+    text-transform: uppercase;
+    padding: 14px 0;
+    border-radius: 30px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.2s ease, background-color 0.2s;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: var(--branco);
+    color: var(--preto);
+    border: 3px solid var(--preto);
+    font-weight: bold;
+}
+
+.btn-padrao:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.02);
+}
+
+.aviso-aprovacao {
+    font-size: 11px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 10px;
+}
+
+/* Footer Padronizado */
+.footer-padrao {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    margin-top: auto;
+}
+.footer-padrao p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}

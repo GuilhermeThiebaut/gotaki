@@ -1,0 +1,263 @@
+.cadastro-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--azul-medio);
+    padding: 20px;
+    color: var(--branco);
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 5%;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 50%;
+    max-width: 45%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+/* O Card de Cadastro */
+.cadastro-card {
+    background-color: rgb(54, 86, 121);
+    width: 100%;
+    max-width: 340px;
+    border: 3px solid var(--azul-claro);
+    border-radius: 20px;
+    padding: 60px 30px 60px 30px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    margin-bottom: 50px;
+    margin-top: 40px;
+}
+
+/* --- ESTILO DO AVATAR --- */
+.avatar-section {
+    position: absolute;
+    top: -50px;
+    /* Puxa o avatar para fora do card (para cima) */
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    background-color: var(--azul-claro);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 4px solid var(--azul-medio);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-icon {
+    font-size: 3rem;
+    color: var(--azul-medio);
+}
+
+.avatar-edit-icon {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: var(--branco);
+    color: var(--azul-medio);
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* --- INPUTS --- */
+.input-group-line {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--branco);
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+    position: relative;
+}
+
+.input-group-line .icon {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    color: var(--branco);
+    min-width: 20px;
+}
+
+.input-group-line input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--branco);
+    width: 100%;
+    font-size: 1.1rem;
+    padding-right: 30px;
+}
+
+.input-group-line input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.eye-toggle {
+    position: absolute;
+    right: 0;
+    cursor: pointer;
+    color: var(--branco);
+    opacity: 0.8;
+}
+
+/* --- BOTÕES --- */
+.btn-overlap-container {
+    position: absolute;
+    bottom: -25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-primary,
+.btn-secondary {
+    width: 260px;
+    font-size: 18px;
+    text-transform: uppercase;
+    padding: 12px 60px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: var(--branco);
+    color: var(--preto);
+    border: 3px solid var(--preto);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.02);
+}
+
+.btn-primary:focus,
+.btn-secondary:focus {
+    outline: none;
+}
+
+/* Rodapé */
+.footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+.error-message {
+    color: #ff6b6b;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    border: 1px solid #ff6b6b;
+}
+
+.btn-primary:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    border-color: #999999;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- FIX PARA REMOVER O OLHO NATIVO DO NAVEGADOR --- */
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+    height: 0;
+    width: 0;
+    margin: 0;
+}
+
+.input-group-line {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--branco);
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+    position: relative;
+}
+
+.input-group-line .icon {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    color: var(--branco);
+    min-width: 20px;
+}
+
+/* MODIFICADO: Agora aplica estilo tanto para input quanto para select */
+.input-group-line input,
+.input-group-line select {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--branco);
+    width: 100%;
+    font-size: 1.1rem;
+    padding-right: 30px;
+}
+
+/* Ajuste específico para o Select (remover fundo branco padrão em alguns browsers) */
+.input-group-line select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Cor do placeholder e opções */
+.input-group-line input::placeholder,
+.input-group-line select option[disabled] {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* As opções dentro do menu suspenso precisam ser escuras (ou padrão do SO) para serem legíveis */
+.input-group-line select option {
+    background-color: #fff;
+    color: #333;
+}

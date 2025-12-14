@@ -1,0 +1,130 @@
+.filtros-container {
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 350px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.filtros-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4A90E2;
+}
+
+.filtros-container h3 {
+    color: #4A90E2;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(74, 144, 226, 0.5);
+    padding-bottom: 5px;
+}
+
+.filtro-secao {
+    margin-bottom: 15px;
+}
+
+.filtro-secao label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Estilos para o Input de Endereço */
+.input-endereco {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #4A90E2;
+    background-color: #002244;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+    /* Garante que padding não estoure a largura */
+}
+
+/* Estilos para Selects (Notas Mínimas) */
+.nota-secao select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #4A90E2;
+    background-color: #002244;
+    color: white;
+    font-size: 16px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Estilos para os Botões de Status (Toggle) */
+.botoes-status {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite quebrar linha em telas menores */
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.btn-toggle {
+    flex-grow: 1;
+    /* Distribui o espaço entre os botões */
+    padding: 10px 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    background-color: transparent;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-toggle:hover {
+    border-color: #4A90E2;
+}
+
+.btn-toggle.ativo {
+    background-color: #4A90E2;
+    /* Cor ativa */
+    border-color: #4A90E2;
+    font-weight: bold;
+}
+
+/* Linha Divisória */
+.separador {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+}
+
+/* Estilização do botão de aplicar (Buscar Fontes) */
+.botao-aplicar {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: #4A90E2;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.botao-aplicar:hover {
+    background-color: #3b7ad6;
+    transform: translateY(-1px);
+}
+
+.nota-simulacao {
+    font-size: 10px;
+    text-align: center;
+    margin-top: 15px;
+    color: rgba(255, 255, 255, 0.5);
+}

@@ -1,0 +1,161 @@
+/* BASE: Importar o CSS padrão do App ou usar a base que já criamos */
+
+.denuncia-container {
+    /* herda estilos de .pagina-mobile */
+    padding-top: 0; 
+    padding-bottom: 30px;
+    background-color: var(--azul-medio);
+    /* Garante que o container flexível centralize horizontalmente */
+    align-items: center; 
+}
+
+.mapa-simulado {
+    /* Reutiliza o estilo de mapa do Cadastro */
+    height: 120px;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    width: 100%;
+    /* Mantenha a cor de fundo do App */
+    background-color: var(--azul-medio); 
+}
+
+.denuncia-card {
+    /* card-principal (herda a cor do seu App/Cadastro) */
+    background-color: var(--azul-escuro);
+    width: 90%;
+    /* Sobrepõe o mapa levemente */
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    margin-top: 20px;
+}
+
+.titulo-denuncia {
+    color: var(--branco);
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.fonte-alvo {
+    color: var(--azul-claro);
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.separador {
+    border: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 15px 0;
+}
+
+.secao-input {
+    margin-bottom: 20px;
+}
+
+.label-denuncia {
+    display: block;
+    color: var(--branco);
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* --- TAGS DE PROBLEMA --- */
+.opcoes-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-problema {
+    background-color: var(--azul-medio);
+    color: var(--branco);
+    border: 1px solid var(--azul-claro);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.tag-problema.selecionada {
+    background-color: var(--azul-claro);
+    font-weight: 700;
+}
+
+
+
+/* --- DESCRIÇÃO --- */
+.input-descricao {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--azul-claro);
+    border-radius: 5px;
+    background-color: var(--azul-medio);
+    color: var(--branco);
+    resize: vertical;
+    font-family: 'League Spartan', sans-serif;
+    outline: none;
+}
+
+/* --- UPLOAD DE FOTO --- */
+.denuncia-upload {
+    /* Reutiliza a classe base de upload */
+    width: 100%;
+    height: 100px;
+    background-color: var(--azul-medio);
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    margin: 10px 0;
+}
+
+.denuncia-upload .placeholder-imagem span:first-child {
+    color: var(--azul-claro);
+}
+
+.remover-foto {
+    background: none;
+    color: #FF6B6B; /* Vermelho suave para indicar exclusão */
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- BOTÕES DE AÇÃO --- */
+.botao-enviar-denuncia {
+    width: 100%;
+    background-color: #FF6B6B; /* Cor de Alerta/Perigo */
+    color: var(--branco);
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.botao-cancelar-denuncia {
+    width: 100%;
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+    border: none;
+    padding: 10px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+}

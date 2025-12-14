@@ -1,0 +1,386 @@
+/* Importação do CSS Padrão deve ser feita ou este CSS deve ser adicionado após o CSS padrão */
+
+.perfil-container {
+    /* herda estilos de .pagina-mobile */
+    padding-top: 30px;
+    padding-bottom: 30px;
+    align-items: center; /* Centraliza itens como o avatar */
+}
+
+/* --- CABEÇALHO E INFORMAÇÕES PESSOAIS --- */
+.perfil-cabecalho {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.perfil-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--branco); /* Borda branca ao redor do avatar */
+    margin-bottom: 10px;
+    object-fit: cover;
+}
+
+.nome-usuario {
+    color: var(--branco);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.perfil-info-linha {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 5px;
+    color: var(--branco);
+    font-size: 16px;
+}
+
+.perfil-info-linha .icone {
+    font-size: 18px;
+    margin-right: 10px;
+    color: var(--azul-claro); /* Ícones com cor de destaque */
+}
+
+.botao-editar {
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-bottom: 30px;
+    transition: opacity 0.2s;
+}
+
+.botao-editar:hover {
+    opacity: 0.9;
+}
+
+
+/* --- CARROSSÉIS DE FONTES --- */
+.secao-carrossel {
+    width: 100%;
+    padding: 10px 0;
+}
+
+.titulo-secao {
+    color: var(--branco);
+    font-size: 18px;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.carrossel {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.carrossel-conteudo {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto; /* Permite rolar horizontalmente */
+    padding: 0 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Esconde a barra de rolagem (Firefox) */
+    -ms-overflow-style: none; /* Esconde a barra de rolagem (IE/Edge) */
+}
+
+.carrossel-conteudo::-webkit-scrollbar {
+    display: none; /* Esconde a barra de rolagem (Chrome/Safari) */
+}
+
+.item-fonte {
+    flex: 0 0 auto; /* Impede que os itens se estiquem */
+    width: 120px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: var(--azul-escuro);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    scroll-snap-align: start;
+}
+
+.mapa-miniatura {
+    width: 100%;
+    height: 80px;
+    border-radius: 5px;
+    object-fit: cover;
+    margin-bottom: 5px;
+}
+
+.distancia-fonte {
+    color: var(--branco);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.ver-todos-btn {
+    background: none;
+    border: none;
+    color: var(--azul-claro);
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.carrossel-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--branco);
+    border: none;
+    padding: 10px 5px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+.esquerda {
+    left: 5px;
+}
+
+.direita {
+    right: 5px;
+}
+
+/* --- BOTÃO MAPA --- */
+.botao-mapa {
+    width: 80%;
+    background-color: var(--azul-claro);
+    color: var(--branco);
+    border: 2px solid var(--branco);
+    padding: 15px 0;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 20px 0;
+}
+
+/* --- SEÇÃO DE HIDRATAÇÃO (ATUALIZADO) --- */
+.secao-hidratacao-container {
+    width: 90%;
+    max-width: 400px;
+    margin: 30px auto 20px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.secao-hidratacao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.garrafa-container {
+    width: 80px;
+    height: 180px;
+    margin-right: -5px; /* Ajuste leve para a garrafa não ficar longe demais */
+    position: relative;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.garrafa-container img {
+    display: none;
+}
+
+/* AJUSTE DO TAMANHO E COR */
+.balao-texto-container {
+    /* 1. Trava a largura para não esticar demais */
+    flex-grow: 0;
+    width: 210px; /* Largura fixa ideal para essa mensagem */
+    
+    position: relative;
+    z-index: 1;
+    
+    /* 2. Garante que o fundo seja branco e borda preta */
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 15px;
+    margin-left: 15px;
+    min-height: 80px;
+    
+    /* 3. Centraliza o conteúdo */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* 4. FORÇA TODO texto lá dentro a ser preto (caso esteja herdando branco) */
+    color: #000000 !important;
+}
+
+/* AJUSTE PARA O TEXTO APARECER */
+.conteudo-balao {
+    position: relative;
+    z-index: 10; /* Garante que fique na frente de tudo */
+    width: 100%;
+    height: auto;
+    text-align: center;
+    padding: 10px;
+    
+    /* Reforço de cor preta */
+    color: #000000 !important;
+}
+
+/* Mantém os triângulos do bico (pode manter o que você já tem ou copiar abaixo para garantir) */
+.balao-texto-container::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -22px;
+    transform: translateY(-50%);
+    border-width: 11px;
+    border-style: solid;
+    border-color: transparent #000000 transparent transparent; 
+}
+
+.balao-texto-container::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -19px;
+    transform: translateY(-50%);
+    border-width: 11px;
+    border-style: solid;
+    border-color: transparent #ffffff transparent transparent; 
+}
+
+.msg-hidratacao-titulo {
+    font-weight: 900;
+    color: #000;
+    font-size: 18px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.msg-hidratacao-subtitulo {
+    font-weight: 900;
+    color: #000;
+    font-size: 18px;
+    line-height: 1.1;
+    margin: 5px 0 0 0;
+}
+
+.aviso-hidratacao-externo {
+    font-size: 12px;
+    color: #DDD;
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.3;
+    width: 100%;
+    padding: 0 10px;
+}
+
+/* --- NOVA MEDALHA DE NÍVEL --- */
+.badge-nivel {
+    position: absolute;
+    top: 5px;    
+    left: -43px; 
+    background: linear-gradient(135deg, #E0F7FA, #00BFFF);
+    color: #000;
+    border: 2px solid #FFF;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.label-lvl {
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.numero-lvl {
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Efeito de "Pop" quando carrega a tela */
+@keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* --- SEÇÃO DE MENSAGEM --- */
+.secao-mensagem {
+    width: 90%;
+    max-width: 400px;
+    background-color: var(--azul-escuro);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.titulo-mensagem {
+    color: var(--branco);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.campo-mensagem {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--azul-claro);
+    border-radius: 5px;
+    background-color: var(--azul-medio);
+    color: var(--branco);
+    resize: vertical;
+    margin-bottom: 10px;
+    font-family: 'League Spartan', sans-serif;
+}
+
+.botao-enviar {
+    background-color: #79A36E; /* Cor verde/salva */
+    color: var(--branco);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    float: right; /* Alinha o botão Enviar à direita */
+}
+
+/* --- BOTÃO SAIR E FOOTER --- */
+.botao-sair-perfil {
+    width: 80%;
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+    border: 2px solid var(--azul-escuro);
+    padding: 15px 0;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.footer-copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    margin-top: 20px;
+}

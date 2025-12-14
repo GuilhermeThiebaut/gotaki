@@ -1,0 +1,164 @@
+/* Container Principal */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    background-color: var(--azul-medio);
+    padding: 20px;
+    color: var(--branco);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Área do Logo */
+.logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 50%;
+    max-width: 80%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.login-card {
+    background-color: rgb(54, 86, 121);
+    width: 100%;
+    max-width: 340px;
+    border: 3px solid var(--azul-claro);
+    border-radius: 20px;
+    padding: 40px 30px 60px 30px; 
+    position: relative; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin-bottom: 60px; 
+}
+
+/* Inputs estilo "Linha" (sem caixa) */
+.input-group-line {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--branco);
+    margin-bottom: 30px;
+    padding-bottom: 5px;
+}
+
+.input-group-line .icon {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    color: var(--branco);
+}
+
+.input-group-line input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--branco);
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.input-group-line input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Linha de Opções (Checkbox e Link) */
+.options-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--branco);
+    margin-bottom: 20px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.forgot-pass {
+    cursor: pointer;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.forgot-pass:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.btn-overlap-container {
+    position: absolute;
+    bottom: -25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-primary, .btn-secondary {
+    width: 260px;
+    font-size: 18px;
+    text-transform: uppercase;
+    padding: 12px 60px; 
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: var(--branco);
+    color: var(--preto);
+    border: 3px solid var(--preto);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.02);
+}
+
+.btn-primary:focus, .btn-secondary:focus {
+    outline: none;
+}
+
+/* Rodapé  */
+.footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+.error-message {
+    color: #ff6b6b;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    border: 1px solid #ff6b6b;
+}
+
+.btn-primary:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    border-color: #999999;
+    cursor: not-allowed;
+    transform: none; 
+}

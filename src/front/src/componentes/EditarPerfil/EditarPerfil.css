@@ -1,0 +1,134 @@
+/* --- ESTILOS GLOBAIS DO MODAL (OVERLAY) --- */
+.modal-overlay {
+    position: fixed; /* Fixa o modal na viewport */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo semi-transparente escuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Garante que fique acima de todos os outros elementos */
+}
+
+/* --- ESTILO DO CARD DO MODAL --- */
+.modal-edicao-perfil {
+    width: 90%;
+    max-width: 380px;
+    background-color: var(--azul-escuro); 
+    padding: 30px 20px 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    /* Animação simples de entrada */
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Botão de Fechar Modal (X) */
+.modal-fechar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--branco);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.modal-fechar:hover {
+    opacity: 1;
+}
+
+/* O restante do CSS do EditarPerfil (input-field, botao-salvar, etc.) 
+   pode ser copiado do CSS da seção 2.3 da resposta anterior, 
+   apenas certificando-se de que a cor de fundo 'var(--azul-escuro)' seja mantida. */
+
+.titulo-edicao {
+    color: var(--branco);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* ... (Copiar todos os estilos de input-field, logo-e-avatar, etc. aqui) ... */
+
+/* --- CAMPOS DE INPUT --- */
+.input-field {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background-color: var(--azul-medio);
+    border-radius: 5px;
+    margin-bottom: 15px;
+    padding: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.icone-input {
+    color: var(--azul-claro);
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+.input-field input {
+    flex-grow: 1;
+    border: none;
+    background: none;
+    color: var(--branco);
+    font-size: 16px;
+    padding: 0;
+    outline: none;
+}
+
+.input-field input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.icone-eye {
+    color: var(--azul-claro);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* --- BOTÕES --- */
+.botao-salvar {
+    width: 100%;
+    background-color: #79A36E; /* Verde */
+    color: var(--branco);
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    transition: opacity 0.2s;
+}
+
+.botao-salvar:hover {
+    opacity: 0.9;
+}
+
+.botao-voltar {
+    width: 100%;
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+}

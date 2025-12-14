@@ -1,0 +1,60 @@
+/nome-do-seu-projeto
+├── .gitignore                      # (Na pasta raiz) Regras para ignorar node_modules, .env, etc.
+├── README.md                       # Documentação do projeto (como rodar, tecnologias, etc.)
+|
+├── /backend                        # Lado do Servidor (Node.js/Express)
+│   ├── .env                        # Variáveis de ambiente (PORTA, URL do DB, chaves secretas)
+│   ├── package.json                # Dependências do Backend e scripts (start, dev)
+│   ├── server.js                   # Ponto de entrada, inicializa o Express e conecta ao DB
+│   └── /src                        # Código fonte do servidor
+│       ├── /config                 # Configurações gerais (ex: conexão com o DB, JWT)
+│       │   └── db.config.js
+│       │
+│       ├── /controllers            # Lógica de Negócios (o "o quê" fazer)
+│       │   ├── userController.js   # Funções que tratam a requisição e a resposta
+│       │   └── productController.js
+│       │
+│       ├── /middleware             # Funções que rodam antes das controllers (ex: Autenticação)
+│       │   └── authMiddleware.js   # Ex: Verifica se o usuário está logado
+│       │
+│       ├── /models                 # Modelos de Dados (Estrutura do DB)
+│       │   ├── User.js             # Ex: Esquema do Mongoose/Sequelize para Usuários
+│       │   └── Product.js
+│       │
+│       ├── /routes                 # Rotas da API (o "onde" fazer)
+│       │   ├── userRoutes.js       # Ex: app.post('/api/users') -> chama userController.create
+│       │   └── productRoutes.js
+│       │
+│       └── /utils                  # Funções utilitárias e helpers
+|
+└── /frontend                       # Lado do Cliente (React/Vite)
+    ├── package.json                # Dependências do Frontend (React, router, axios)
+    ├── vite.config.js              # Configuração do Vite (bundler)
+    └── /src                        # Código fonte da aplicação React
+        ├── /assets                 # Arquivos estáticos (imagens, ícones, fontes)
+        │   ├── /images
+        │   └── /styles             # Ex: Arquivos CSS globais ou SASS
+        │
+        ├── /components             # Componentes reutilizáveis e pequenos
+        │   ├── Button.jsx
+        │   ├── Header.jsx
+        │   └── ProductCard.jsx
+        │
+        ├── /context                # Gerenciamento de estado global (se usar Context API)
+        │   └── AuthContext.jsx
+        │
+        ├── /hooks                  # Hooks customizados (lógica de estado reutilizável)
+        │   ├── useFetch.js         # Hook para chamadas à API
+        │   └── useAuth.js
+        │
+        ├── /pages                  # Componentes de alto nível que representam uma tela
+        │   ├── HomePage.jsx
+        │   ├── LoginPage.jsx
+        │   └── ProductDetail.jsx
+        │
+        ├── /services               # Lógica de comunicação com a API (fetch ou Axios)
+        │   ├── api.js              # Configuração base do Axios/fetch
+        │   └── productService.js   # Funções específicas para chamar endpoints de produtos
+        │
+        ├── App.jsx                 # O componente principal que define as rotas da aplicação
+        └── main.jsx                # Ponto de entrada, renderiza o App no DOM

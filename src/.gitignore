@@ -1,0 +1,48 @@
+# Arquivo .gitignore na pasta raiz do projeto Full Stack
+
+##########################
+# Dependências e Builds
+##########################
+
+# Node modules (para Backend e Frontend)
+node_modules
+**/node_modules
+# Arquivos de log e cache do npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+
+# Arquivos de Build do Frontend (Vite)
+# A pasta 'dist' é onde o Vite coloca o código final para produção
+/frontend/dist
+
+##########################
+# Variáveis de Ambiente
+##########################
+
+# Arquivos .env com informações sensíveis (SENHAS, CHAVES, etc.)
+# Nunca commit estes arquivos!
+.env
+.env.local
+.env.*.local
+
+##########################
+# IDEs e Ferramentas (VS Code)
+##########################
+
+# Configurações de workspace do VS Code
+.vscode/
+
+##########################
+# Logs e Temp
+##########################
+
+logs
+*.log
+temp
+tmp
+
+# Resultados de cobertura de testes (se estiver usando Jest, Vitest, etc.)
+/coverage

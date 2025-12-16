@@ -4,7 +4,8 @@ import './Login.css';
 import logo from '../../assets/Gotaki-Branca.png';
 import { authService } from '../../services/api'; // Importando a API real
 
-function Login({ aoVoltar, aoLogar, aoClicarCadastrar }) {
+// RECEBE onLoginSucesso (do App.jsx) no lugar de aoLogar
+function Login({ aoVoltar, onLoginSucesso, aoClicarCadastrar }) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [lembrar, setLembrar] = useState(false);
@@ -19,27 +20,13 @@ function Login({ aoVoltar, aoLogar, aoClicarCadastrar }) {
     try {
       // 1. Chama a API real
       const response = await authService.login(email, senha);
-      console.log("Login realizado:", response);
 
-      // 2. SALVA O TOKEN E O USUÁRIO NO NAVEGADOR
-      // Ajuste 'response.token' e 'response.usuario' conforme o retorno exato do seu backend
-      if (response.token) {
-        localStorage.setItem('token', response.token);
+      // 2. AVISA O APP.JSX QUE O LOGIN FUNCIONOU!
+      // Passamos os dados do usuário para cima. O App.jsx vai salvar no localStorage e trocar a tela.
+      if (onLoginSucesso) {
+        // response.usuario é o objeto do usuário, ou response se vier direto
+        onLoginSucesso(response.usuario || response);
       }
-
-      // Se o backend retornar o objeto usuario, salvamos ele também
-      if (response.usuario) {
-        localStorage.setItem('usuario', JSON.stringify(response.usuario));
-      } else {
-        // Fallback se o backend não retornar os dados do usuário no login
-        // Cria um objeto temporário para não quebrar o perfil
-        localStorage.setItem('usuario', JSON.stringify({ email: email, nome: "Usuário" }));
-      }
-
-      alert("Login realizado com sucesso!");
-
-      // 3. Redireciona para a tela principal
-      if (aoLogar) aoLogar();
 
     } catch (err) {
       console.error(err);

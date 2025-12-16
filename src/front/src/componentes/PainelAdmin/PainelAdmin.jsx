@@ -1,81 +1,93 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './PainelAdmin.css';
-import { FaArrowLeft } from 'react-icons/fa'; // Importando ícone de voltar
+import { FaArrowLeft, FaCheck, FaTimes, FaTrash } from 'react-icons/fa'; // Ícones
+import { fonteService } from '../../services/api'; // Importando a API
 
-// Dados de exemplo para simular fontes pendentes de aprovação
-const fontesIniciais = [
-  { id: 1, nome: "Fonte da Liberdade", usuario: "Franklin", status: "Pendente", dataSubmissao: "20/11/2025", nota: 4, cidade: "BH" },
-  { id: 2, nome: "Bebedouro da USP", usuario: "Erick", status: "Pendente", dataSubmissao: "21/11/2025", nota: 3, cidade: "SP" },
-  { id: 3, nome: "Mina do Zé", usuario: "Lilianne", status: "Pendente", dataSubmissao: "22/11/2025", nota: 5, cidade: "RJ" },
-];
-
-// Adicionado a prop { aoVoltar }
 const PainelAdmin = ({ aoVoltar }) => {
-  // Estado para armazenar e manipular a lista de fontes
-  const [fontes, setFontes] = useState(fontesIniciais);
+  // Estado que guarda a lista atual (seja pendente ou aprovada)
+  const [fontes, setFontes] = useState([]);
   const [abaAtiva, setAbaAtiva] = useState('pendentes'); // 'pendentes' ou 'aprovadas'
+  const [loading, setLoading] = useState(false);
 
-  // Simulação: Lógica para aprovar uma fonte
-  const handleAprovar = (id) => {
-    // Na aplicação real, aqui haveria uma chamada POST/PUT para o Backend (BE-007)
-    console.log(`Aprovação solicitada para ID: ${id}`);
+  // --- LÓGICA DE CARREGAMENTO ---
+  const carregarDados = async () => {
+    setLoading(true);
+    try {
+      let dados;
+      if (abaAtiva === 'pendentes') {
+        dados = await fonteService.listarPendentes();
+      } else {
+        dados = await fonteService.listarAprovadas();
+      }
 
-    // Filtra a lista para remover a fonte e simular que ela foi aprovada/movida
-    const novaLista = fontes.filter(fonte => fonte.id !== id);
-    setFontes(novaLista);
-    alert(`Fonte ID ${id} aprovada com sucesso!`);
+      // Formata os dados do banco para o formato da tabela
+      const formatado = dados.map(f => ({
+        id: f.ID,
+        nome: f.Nome,
+        usuario: f.UsuarioID ? `ID ${f.UsuarioID}` : 'Anônimo',
+        // Formata a data (ex: 15/12/2025)
+        dataSubmissao: new Date(f.DataCriacao).toLocaleDateString('pt-BR'),
+        status: f.Status
+      }));
+
+      setFontes(formatado);
+    } catch (error) {
+      console.error("Erro ao carregar fontes:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // Simulação: Lógica para rejeitar uma fonte
-  const handleRejeitar = (id) => {
-    // Na aplicação real, haveria uma chamada DELETE para o Backend
-    console.log(`Rejeição solicitada para ID: ${id}`);
+  // Recarrega sempre que mudar a aba
+  useEffect(() => {
+    carregarDados();
+  }, [abaAtiva]);
 
-    const novaLista = fontes.filter(fonte => fonte.id !== id);
-    setFontes(novaLista);
-    alert(`Fonte ID ${id} rejeitada e removida.`);
+  // --- AÇÕES REAIS ---
+
+  const handleAprovar = async (id) => {
+    // Usando window.confirm para evitar erros
+    if (!window.confirm(`Deseja aprovar a fonte ID ${id}? Ela ficará visível no mapa.`)) return;
+
+    try {
+      await fonteService.aprovar(id);
+      alert(`Fonte ID ${id} aprovada com sucesso!`);
+      carregarDados(); // Atualiza a lista na hora
+    } catch (error) {
+      alert("Erro ao aprovar. Tente novamente.");
+    }
   };
 
-  // Filtra as fontes que estão pendentes para exibição
-  const fontesPendentes = fontes.filter(f => f.status === 'Pendente');
+  const handleRejeitar = async (id) => {
+    if (!window.confirm(`Tem certeza que deseja REJEITAR/EXCLUIR a fonte ID ${id}?`)) return;
 
-  // Filtra as fontes que estão aprovadas (Simulando uma lista separada para a aba 'aprovadas')
-  const fontesAprovadas = [
-    { id: 101, nome: "Fonte da Praça Central", status: "Aprovada" },
-    { id: 102, nome: "Bica da Montanha", status: "Aprovada" }
-  ];
-
-  const listaAtual = abaAtiva === 'pendentes' ? fontesPendentes : fontesAprovadas;
+    try {
+      await fonteService.reprovar(id); // Isso deleta do banco
+      alert(`Fonte ID ${id} removida.`);
+      carregarDados();
+    } catch (error) {
+      alert("Erro ao remover.");
+    }
+  };
 
   return (
-    // Adicionado position: relative para o botão absoluto funcionar
     <div className="admin-fundo" style={{ position: 'relative' }}>
 
-      {/* --- BOTÃO DE VOLTAR ADICIONADO --- */}
+      {/* Botão de Voltar */}
       <div
         onClick={aoVoltar}
         style={{
-          position: 'absolute',
-          top: '20px',
-          left: '20px',
-          cursor: 'pointer',
-          zIndex: 10,
-          background: 'white', // Fundo branco para garantir visibilidade
-          borderRadius: '50%',
-          width: '40px',
-          height: '40px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          position: 'absolute', top: '20px', left: '20px', cursor: 'pointer', zIndex: 10,
+          background: 'white', borderRadius: '50%', width: '40px', height: '40px',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
           boxShadow: '0 2px 5px rgba(0,0,0,0.2)'
         }}
       >
         <FaArrowLeft size={20} color="#002244" />
       </div>
-      {/* ---------------------------------- */}
 
       <div className="admin-container">
-        <h2>Painel de Administração (RF-009)</h2>
+        <h2>Painel de Administração</h2>
 
         {/* Abas de Navegação */}
         <div className="tabs">
@@ -83,7 +95,7 @@ const PainelAdmin = ({ aoVoltar }) => {
             className={`tab-btn ${abaAtiva === 'pendentes' ? 'active' : ''}`}
             onClick={() => setAbaAtiva('pendentes')}
           >
-            Fontes Pendentes ({fontesPendentes.length})
+            Fontes Pendentes
           </button>
           <button
             className={`tab-btn ${abaAtiva === 'aprovadas' ? 'active' : ''}`}
@@ -94,7 +106,9 @@ const PainelAdmin = ({ aoVoltar }) => {
         </div>
 
         {/* Tabela de Fontes */}
-        {listaAtual.length > 0 ? (
+        {loading ? (
+          <p className="loading-text">Carregando dados...</p>
+        ) : fontes.length > 0 ? (
           <table className="tabela-fontes">
             <thead>
               <tr>
@@ -106,22 +120,39 @@ const PainelAdmin = ({ aoVoltar }) => {
               </tr>
             </thead>
             <tbody>
-              {listaAtual.map(fonte => (
+              {fontes.map(fonte => (
                 <tr key={fonte.id}>
                   <td>{fonte.id}</td>
                   <td>{fonte.nome}</td>
-                  <td>{fonte.usuario || 'N/A'}</td>
-                  <td>{fonte.dataSubmissao || 'N/A'}</td>
+                  <td>{fonte.usuario}</td>
+                  <td>{fonte.dataSubmissao}</td>
                   <td className="actions">
                     {abaAtiva === 'pendentes' ? (
                       <>
-                        <button className="btn-acao btn-aprovar" onClick={() => handleAprovar(fonte.id)}>Aprovar</button>
-                        <button className="btn-acao btn-rejeitar" onClick={() => handleRejeitar(fonte.id)}>Rejeitar</button>
+                        <button
+                          className="btn-acao btn-aprovar"
+                          onClick={() => handleAprovar(fonte.id)}
+                          title="Aprovar"
+                        >
+                          <FaCheck /> Aprovar
+                        </button>
+                        <button
+                          className="btn-acao btn-rejeitar"
+                          onClick={() => handleRejeitar(fonte.id)}
+                          title="Rejeitar"
+                        >
+                          <FaTimes /> Rejeitar
+                        </button>
                       </>
                     ) : (
                       <>
-                        <button className="btn-acao btn-editar">Editar</button>
-                        <button className="btn-acao btn-rejeitar">Remover</button>
+                        <button
+                          className="btn-acao btn-rejeitar"
+                          onClick={() => handleRejeitar(fonte.id)}
+                          title="Remover do Mapa"
+                        >
+                          <FaTrash /> Remover
+                        </button>
                       </>
                     )}
                   </td>
@@ -130,7 +161,11 @@ const PainelAdmin = ({ aoVoltar }) => {
             </tbody>
           </table>
         ) : (
-          <p className="no-data">Nenhuma fonte nesta lista.</p>
+          <p className="no-data">
+            {abaAtiva === 'pendentes'
+              ? 'Nenhuma solicitação pendente no momento.'
+              : 'Nenhuma fonte aprovada ainda.'}
+          </p>
         )}
 
       </div>

@@ -1,8 +1,10 @@
+// Arquivo: src/back/src/controllers/usuarioController.js
 const db = require('../config/db');
 
 exports.listarUsuarios = async (req, res) => {
     try {
-        const [rows] = await db.query('SELECT * FROM Tabela_Usuario');
+        // CORRIGIDO: tabela_usuario (minúsculo)
+        const [rows] = await db.query('SELECT * FROM tabela_usuario');
         res.json(rows);
     } catch (error) {
         console.error(error);
@@ -18,13 +20,19 @@ exports.criarUsuario = async (req, res) => {
     }
 
     try {
-        const sql = 'INSERT INTO Tabela_Usuario (Nome, Email, Senha, Cidade, Estado) VALUES (?, ?, ?, ?, ?)';
+        // CORRIGIDO: tabela_usuario (minúsculo)
+        const sql = 'INSERT INTO tabela_usuario (Nome, Email, Senha, Cidade, Estado) VALUES (?, ?, ?, ?, ?)';
         const [result] = await db.query(sql, [nome, email, senha, cidade, estado]);
 
         res.status(201).json({ message: 'Usuário criado!', id: result.insertId });
+
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: 'Erro ao criar usuário', erro: error.message });
+        console.error("Erro no cadastro:", error);
+        // Tratamento de email duplicado
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ message: 'Este email já está cadastrado.' });
+        }
+        res.status(500).json({ message: 'Erro ao criar usuário' });
     }
 };
 
@@ -36,8 +44,8 @@ exports.login = async (req, res) => {
     }
 
     try {
-        // 1. Busca usuário pelo email
-        const [rows] = await db.query('SELECT * FROM Tabela_Usuario WHERE Email = ?', [email]);
+        // CORRIGIDO: tabela_usuario (minúsculo)
+        const [rows] = await db.query('SELECT * FROM tabela_usuario WHERE Email = ?', [email]);
 
         if (rows.length === 0) {
             return res.status(401).json({ message: 'Usuário não encontrado ou senha incorreta' });
@@ -45,12 +53,10 @@ exports.login = async (req, res) => {
 
         const usuario = rows[0];
 
-        // 2. Verifica a senha
         if (usuario.Senha !== senha) {
             return res.status(401).json({ message: 'Usuário não encontrado ou senha incorreta' });
         }
 
-        // 3. Login com sucesso!
         res.json({
             message: 'Login realizado com sucesso',
             token: 'token-simulado-123456',
@@ -60,7 +66,7 @@ exports.login = async (req, res) => {
                 email: usuario.Email,
                 cidade: usuario.Cidade,
                 estado: usuario.Estado,
-                avatarUrl: usuario.AvatarUrl // Retorna a foto se existir
+                avatarUrl: usuario.AvatarUrl
             }
         });
 
@@ -70,11 +76,11 @@ exports.login = async (req, res) => {
     }
 };
 
-// --- NOVA: BUSCAR USUÁRIO POR ID (Dados Frescos) ---
 exports.buscarUsuarioPorId = async (req, res) => {
     const { id } = req.params;
     try {
-        const [rows] = await db.query('SELECT ID, Nome, Email, Cidade, Estado, AvatarUrl FROM Tabela_Usuario WHERE ID = ?', [id]);
+        // CORRIGIDO: tabela_usuario (minúsculo)
+        const [rows] = await db.query('SELECT ID, Nome, Email, Cidade, Estado, AvatarUrl FROM tabela_usuario WHERE ID = ?', [id]);
 
         if (rows.length === 0) {
             return res.status(404).json({ message: 'Usuário não encontrado' });
@@ -87,34 +93,16 @@ exports.buscarUsuarioPorId = async (req, res) => {
     }
 };
 
-// --- NOVA: ATUALIZAR USUÁRIO (COM UPLOAD) ---
 exports.atualizarUsuario = async (req, res) => {
     const { id } = req.params;
     const { nome, cidade, estado, email } = req.body;
-    let avatarUrl = null;
-
-    // Se o multer processou um arquivo, pegamos o caminho dele
-    if (req.file) {
-        // Salva o caminho relativo (ex: /uploads/123456-foto.jpg)
-        avatarUrl = `/uploads/${req.file.filename}`;
-    }
 
     try {
-        // Monta a query dinamicamente
-        let sql, params;
+        // CORRIGIDO: tabela_usuario (minúsculo)
+        const sql = 'UPDATE tabela_usuario SET Nome=?, Email=?, Cidade=?, Estado=? WHERE ID=?';
+        await db.query(sql, [nome, email, cidade, estado, id]);
 
-        if (avatarUrl) {
-            sql = 'UPDATE Tabela_Usuario SET Nome=?, Email=?, Cidade=?, Estado=?, AvatarUrl=? WHERE ID=?';
-            params = [nome, email, cidade, estado, avatarUrl, id];
-        } else {
-            sql = 'UPDATE Tabela_Usuario SET Nome=?, Email=?, Cidade=?, Estado=? WHERE ID=?';
-            params = [nome, email, cidade, estado, id];
-        }
-
-        await db.query(sql, params);
-
-        // Retorna os dados atualizados para o frontend atualizar a tela na hora
-        res.json({ message: 'Perfil atualizado!', avatarUrl });
+        res.json({ message: 'Perfil atualizado!' });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Erro ao atualizar perfil' });
